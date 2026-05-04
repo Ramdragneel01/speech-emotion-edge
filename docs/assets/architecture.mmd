@@ -1,0 +1,12 @@
+flowchart LR
+  U[User Browser] --> UI[React App]
+  UI --> DEC[Web Audio Decode]
+  DEC --> FEAT[Feature Extractor]
+  FEAT --> ENG[Inference Engine]
+  ENG --> ONNX[ONNX Runtime Web (optional)]
+  ENG --> HEUR[Heuristic Classifier (fallback)]
+  ONNX --> OUT[Emotion Distribution]
+  HEUR --> OUT
+  OUT --> UI
+  S[Express Static Server] --> UI
+  S --> H[Health/Ready Endpoints]

@@ -1,0 +1,10 @@
+services:
+  speech-emotion-edge:
+    build: .
+    image: ghcr.io/ramdragneel01/speech-emotion-edge:dev
+    container_name: speech-emotion-edge
+    restart: unless-stopped
+    ports:
+      - "8094:8094"
+    environment:
+      PORT: 8094
